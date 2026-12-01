@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copiar chave Pix</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:50px">
+
+<h2>Pagamento via Pix</h2>
+<p>Clique no botão para copiar a chave:</p>
+
+<button onclick="copiarPix()">
+COPIAR CHAVE PIX
+</button>
+
+<p id="mensagem"></p>
+
+<script>
+function copiarPix() {
+ const chave = "luxehomecontato@gmail.com";
+
+ navigator.clipboard.writeText(chave)
+ .then(() => {
+ document.getElementById("mensagem").innerText =
+ "Chave Pix copiada com sucesso!";
+ })
+ .catch(() => {
+ document.getElementById("mensagem").innerText =
+ "Não foi possível copiar. Tente novamente.";
+ });
+}
+</script>
+
+</body>
+</html>
